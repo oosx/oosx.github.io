@@ -37,3 +37,75 @@ navLinks[0].setAttribute("aria-current", "true");
 document.querySelectorAll('a[href="#"]').forEach((link) => {
   link.addEventListener("click", (event) => event.preventDefault());
 });
+
+const authorCard = document.querySelector("#author-card");
+const authorName = authorCard?.querySelector("strong");
+const authorAffiliation = authorCard?.querySelector(".author-affiliation");
+const authorRole = authorCard?.querySelector(".author-role");
+let activeAuthor;
+let closeAuthorTimer;
+
+function hideAuthorCard() {
+  if (!activeAuthor) return;
+  clearTimeout(closeAuthorTimer);
+  activeAuthor?.removeAttribute("aria-describedby");
+  activeAuthor = undefined;
+  authorCard.hidden = true;
+}
+
+function positionAuthorCard() {
+  const anchor = activeAuthor.getBoundingClientRect();
+  const { width, height } = authorCard.getBoundingClientRect();
+  const gap = 8;
+  const left = Math.max(12, Math.min(anchor.left, document.documentElement.clientWidth - width - 12));
+  const top = anchor.bottom + gap + height <= window.innerHeight
+    ? anchor.bottom + gap
+    : Math.max(8, anchor.top - gap - height);
+  authorCard.style.left = `${left}px`;
+  authorCard.style.top = `${top}px`;
+}
+
+function showAuthorCard(author) {
+  hideAuthorCard();
+  activeAuthor = author;
+  authorName.textContent = author.textContent.trim();
+  authorAffiliation.textContent = author.dataset.affiliation;
+  authorRole.textContent = author.dataset.role || "";
+  authorCard.hidden = false;
+  author.setAttribute("aria-describedby", authorCard.id);
+  positionAuthorCard();
+}
+
+function scheduleAuthorCardClose() {
+  clearTimeout(closeAuthorTimer);
+  closeAuthorTimer = setTimeout(hideAuthorCard, 200);
+}
+
+document.querySelectorAll(".publication-authors button").forEach((author) => {
+  author.addEventListener("pointerenter", (event) => {
+    if (event.pointerType !== "touch") showAuthorCard(author);
+  });
+  author.addEventListener("pointerleave", () => {
+    if (activeAuthor === author && document.activeElement !== author) scheduleAuthorCardClose();
+  });
+  author.addEventListener("focus", () => showAuthorCard(author));
+  author.addEventListener("blur", hideAuthorCard);
+  author.addEventListener("click", () => showAuthorCard(author));
+});
+
+authorCard?.addEventListener("pointerenter", () => clearTimeout(closeAuthorTimer));
+authorCard?.addEventListener("pointerleave", () => {
+  if (document.activeElement !== activeAuthor) scheduleAuthorCardClose();
+});
+document.addEventListener("pointerdown", (event) => {
+  if (activeAuthor && !activeAuthor.contains(event.target) && !authorCard.contains(event.target)) {
+    hideAuthorCard();
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") hideAuthorCard();
+});
+window.addEventListener("resize", hideAuthorCard);
+window.addEventListener("scroll", () => {
+  if (activeAuthor) positionAuthorCard();
+}, { passive: true });

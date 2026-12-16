@@ -6,8 +6,8 @@
     <meta name="description" content="Wu Kechen — personal academic homepage." />
     <meta name="theme-color" content="#faf9f6" />
     <title>Wu Kechen</title>
-    <link rel="stylesheet" href="styles.css" />
-    <script defer src="script.js"></script>
+    <link rel="stylesheet" href="styles.css?v=20261216-2" />
+    <script defer src="script.js?v=20261216-2"></script>
   </head>
   <body>
     <header class="site-header">
@@ -40,7 +40,7 @@
         <div class="main-column">
           <section id="publications">
             <div class="section-title-row">
-              <h2>Selected Publications</h2>
+              <h2>Publications</h2>
               <span>1 publication</span>
             </div>
             <ol class="publication-list">
@@ -51,7 +51,14 @@
                       Climatology, Diversity, and Variability of Quasi-Biweekly to Intraseasonal Extreme Temperature Events in Hong Kong from 1885 to 2022.
                     </a>
                   </h3>
-                  <p>Hoiio Kong, <strong>Wu Kechen</strong>, Pak Wai Chan, Jinping Liu, Banglin Zhang, and Jeremy Cheuk-Hin Leung.</p>
+                  <p class="publication-authors">
+                    <button type="button" data-affiliation="Faculty of Data Science, City University of Macau">Hoiio Kong</button>,
+                    <button type="button" data-affiliation="Faculty of Data Science, City University of Macau"><strong>Wu Kechen</strong></button>,
+                    <button type="button" data-affiliation="Hong Kong Observatory" data-role="Corresponding author">Pak Wai Chan</button>,
+                    <button type="button" data-affiliation="ESCAP/WMO Typhoon Committee Secretariat">Jinping Liu</button>,
+                    <button type="button" data-affiliation="College of Meteorology and Oceanography, National University of Defense Technology">Banglin Zhang</button>,
+                    and <button type="button" data-affiliation="College of Meteorology and Oceanography, National University of Defense Technology" data-role="Corresponding author">Jeremy Cheuk-Hin Leung</button>.
+                  </p>
                   <p><em>Applied Sciences</em>, 15(4), 1764, 2025. <a href="https://doi.org/10.3390/app15041764" target="_blank" rel="noreferrer">[DOI]</a></p>
                 </article>
               </li>
@@ -81,6 +88,13 @@
         </div>
       </div>
     </main>
+
+    <div class="author-card" id="author-card" role="tooltip" hidden>
+      <strong></strong>
+      <span>Affiliation at publication</span>
+      <div class="author-affiliation"></div>
+      <div class="author-role"></div>
+    </div>
 
     <footer>
       <p>© <span id="year"></span> Wu Kechen.</p>
