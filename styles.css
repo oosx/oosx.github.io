@@ -182,16 +182,24 @@ h2 {
 .author-card {
   position: fixed;
   z-index: 20;
-  width: min(280px, calc(100vw - 24px));
-  padding: 12px 14px;
+  width: min(420px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  padding: 16px 20px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--background);
   box-shadow: 0 4px 16px rgb(37 43 45 / 14%);
   font: 14px/1.45 var(--sans);
 }
-.author-card strong, .author-card span { display: block; }
-.author-card span, .author-role { color: var(--muted); font-size: 12px; }
+.author-card strong { display: block; font-size: 16px; }
+.author-role { margin-top: 2px; color: var(--accent); font-size: 12px; }
+.author-affiliation { margin: 10px 0 0; padding: 0; list-style: none; }
+.author-affiliation li + li {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid var(--line);
+}
 
 .news {
   margin-top: 14px;

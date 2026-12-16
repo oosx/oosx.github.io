@@ -69,8 +69,14 @@ function showAuthorCard(author) {
   hideAuthorCard();
   activeAuthor = author;
   authorName.textContent = author.textContent.trim();
-  authorAffiliation.textContent = author.dataset.affiliation;
+  const affiliations = author.dataset.affiliation.split("\n").map((affiliation) => {
+    const item = document.createElement("li");
+    item.textContent = affiliation;
+    return item;
+  });
+  authorAffiliation.replaceChildren(...affiliations);
   authorRole.textContent = author.dataset.role || "";
+  authorRole.hidden = !author.dataset.role;
   authorCard.hidden = false;
   author.setAttribute("aria-describedby", authorCard.id);
   positionAuthorCard();
