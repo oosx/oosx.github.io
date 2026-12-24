@@ -1,4 +1,21 @@
 const year = document.querySelector("#year");
+const emailButton = document.querySelector("#copy-email");
+const emailStatus = document.querySelector("#email-status");
+let emailStatusTimer;
+
+emailButton?.addEventListener("click", async () => {
+  const email = emailButton.dataset.email;
+  clearTimeout(emailStatusTimer);
+  emailStatus.textContent = "";
+  try {
+    await navigator.clipboard.writeText(email);
+    emailStatus.textContent = "Email address copied.";
+    emailStatusTimer = setTimeout(() => { emailStatus.textContent = ""; }, 3000);
+  } catch {
+    emailStatus.textContent = `Copy manually: ${email}`;
+  }
+});
+
 const navLinks = [...document.querySelectorAll("nav a")];
 const sections = navLinks
   .map((link) => document.querySelector(link.getAttribute("href")))

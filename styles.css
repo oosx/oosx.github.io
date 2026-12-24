@@ -84,6 +84,7 @@ main { padding: 63px 0 90px; }
 }
 .profile-portrait {
   width: fit-content;
+  position: relative;
 }
 .profile-links {
   display: flex;
@@ -91,14 +92,52 @@ main { padding: 63px 0 90px; }
   gap: 8px;
   margin-top: 8px;
 }
-.profile-links a {
+.profile-links a,
+.profile-links button {
   display: grid;
   place-items: center;
   width: 36px;
   height: 36px;
   border-radius: 6px;
 }
-.profile-links a:hover { background: #edf0ee; }
+.profile-links button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+.profile-links a:hover, .profile-links button:hover { background: #edf0ee; }
+.profile-links button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.email-icon {
+  display: block;
+  position: relative;
+  width: 21px;
+  height: 15px;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  overflow: hidden;
+}
+.email-icon::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  top: -8px;
+  left: 2px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.email-status {
+  position: absolute;
+  top: 100%;
+  width: 100%;
+  color: var(--accent);
+  text-align: center;
+  overflow-wrap: anywhere;
+  font: 12px/1.35 var(--sans);
+}
 .avatar {
   width: 172px;
   height: 172px;
@@ -231,18 +270,6 @@ h2 {
 }
 .news time { color: var(--muted); font-size: 15px; }
 .news li span { font-size: 16px; }
-
-.contact-section {
-  margin-top: 34px;
-  padding-top: 33px;
-  border-top: 1px solid var(--line);
-}
-.contact-section .link-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 28px;
-}
-.contact-section .link-list li + li { margin-top: 0; }
 
 footer {
   min-height: 110px;

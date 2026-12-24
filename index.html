@@ -6,8 +6,8 @@
     <meta name="description" content="Wu Kechen — personal academic homepage." />
     <meta name="theme-color" content="#faf9f6" />
     <title>Wu Kechen</title>
-    <link rel="stylesheet" href="styles.css?v=profile-links" />
-    <script defer src="script.js?v=20261216-3"></script>
+    <link rel="stylesheet" href="styles.css?v=email-copy" />
+    <script defer src="script.js?v=email-copy"></script>
   </head>
   <body>
     <header class="site-header">
@@ -15,7 +15,6 @@
         <nav aria-label="Primary navigation">
           <a href="#about">About</a>
           <a href="#publications">Publications</a>
-          <a href="#contact">Contact</a>
         </nav>
       </div>
     </header>
@@ -31,7 +30,11 @@
             <a href="https://scholar.google.com/citations?user=n6vNDhkAAAAJ&amp;hl=zh-TW" target="_blank" rel="noopener noreferrer" title="Google Scholar">
               <img src="google-scholar.ico" width="22" height="22" alt="Google Scholar profile" />
             </a>
+            <button type="button" id="copy-email" data-email="wukechen@fzfu.edu.cn" aria-label="Copy email address" title="Copy email address">
+              <span class="email-icon" aria-hidden="true"></span>
+            </button>
           </div>
+          <div class="email-status" id="email-status" role="status"></div>
         </div>
         <div class="intro-copy">
           <h1>Wu Kechen</h1>
@@ -42,7 +45,7 @@
             evolve across time and space. I am also interested in applying computational approaches to
             environmental and atmospheric research.
           </p>
-          <p style="margin-top: 0.75em"><strong>Research keywords:</strong> Climatology, Time Series</p>
+          <p style="margin-top: 0.75em"><strong>Research keywords:</strong> Climatology, Time Series, Artificial Intelligence</p>
         </div>
       </section>
 
@@ -103,13 +106,6 @@
             </ul>
           </section>
 
-          <section class="contact-section" id="contact">
-            <h2>Contact</h2>
-            <ul class="link-list">
-              <li><a href="mailto:wukechen@fzfu.edu.cn">wukechen@fzfu.edu.cn</a></li>
-              <li><a href="https://scholar.google.com/citations?user=n6vNDhkAAAAJ&amp;hl=zh-TW" target="_blank" rel="noreferrer">Google Scholar</a></li>
-            </ul>
-          </section>
         </div>
       </div>
     </main>
