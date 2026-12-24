@@ -82,6 +82,23 @@ main { padding: 63px 0 90px; }
   border-bottom: 1px solid var(--line);
   scroll-margin-top: 100px;
 }
+.profile-portrait {
+  width: fit-content;
+}
+.profile-links {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.profile-links a {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+}
+.profile-links a:hover { background: #edf0ee; }
 .avatar {
   width: 172px;
   height: 172px;
