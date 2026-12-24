@@ -222,6 +222,19 @@ h2 {
   font-weight: 400;
 }
 .publication-list article p { margin: 0; font-size: 16px; line-height: 1.5; }
+.copy-citation {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.copy-citation:hover { color: #04595e; }
+.copy-citation:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.citation-status { color: var(--accent); font: 13px/1.4 var(--sans); }
 
 .publication-authors button {
   padding: 0;

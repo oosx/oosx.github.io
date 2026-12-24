@@ -16,6 +16,31 @@ emailButton?.addEventListener("click", async () => {
   }
 });
 
+document.querySelectorAll(".copy-citation").forEach((button) => {
+  const article = button.closest("article");
+  const status = article.querySelector(".citation-status");
+  let statusTimer;
+
+  button.addEventListener("click", async () => {
+    const authors = [...article.querySelectorAll(".publication-authors button")]
+      .map((author) => author.textContent.trim()).join(", ");
+    const title = article.querySelector("h3").textContent.trim().replace(/\.$/, "");
+    const source = article.querySelector(".citation-source").textContent.trim();
+    const doi = article.querySelector('a[href^="https://doi.org/"]')?.href;
+    const citation = [`${authors}. ${title}. ${source}`, doi].filter(Boolean).join(" ");
+
+    clearTimeout(statusTimer);
+    status.textContent = "";
+    try {
+      await navigator.clipboard.writeText(citation);
+      status.textContent = "Citation copied.";
+      statusTimer = setTimeout(() => { status.textContent = ""; }, 3000);
+    } catch {
+      status.textContent = `Copy manually: ${citation}`;
+    }
+  });
+});
+
 const navLinks = [...document.querySelectorAll("nav a")];
 const sections = navLinks
   .map((link) => document.querySelector(link.getAttribute("href")))
